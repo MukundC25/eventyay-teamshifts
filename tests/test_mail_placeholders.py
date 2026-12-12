@@ -48,7 +48,7 @@ def test_teamshifts_emails_render_plugin_and_shared_placeholders(event, user):
     assert str(context["event_url"]).endswith("/test-organizer/test-event/")
     assert str(context["event_dates"]) == event.get_date_range_display()
     assert str(context["event_start_date"]) == date_format(event.date_from.astimezone(ZoneInfo(event.settings.timezone)), "DATE_FORMAT")
-    assert context["contact_email"] == "team@example.com"
+    assert context["event_contact_email"] == "team@example.com"
 
 
 @pytest.mark.django_db
